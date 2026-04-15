@@ -1,0 +1,55 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Chat | {{ project.name }}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="bg-sky-100 min-h-screen flex flex-col">
+    <nav class="bg-sky-500 p-4 text-white shadow-lg flex items-center justify-between">
+        <a href="javascript:history.back()" class="font-bold"><i class="fas fa-arrow-left mr-2"></i>Retour</a>
+        <h1 class="font-black uppercase italic">Discussion : {{ project.name }}</h1>
+        <div class="text-xs font-bold bg-white/20 px-3 py-1 rounded-full italic">En direct</div>
+    </nav>
+
+    <div class="flex-1 max-w-4xl w-full mx-auto bg-white shadow-2xl flex flex-col my-4 rounded-3xl overflow-hidden border-b-8 border-yellow-500">
+        <div id="chat-messages" class="flex-1 overflow-y-auto p-6 space-y-4 bg-gray-50">
+            {% for msg in messages %}
+                <div class="flex flex-col {% if msg.sender == user %}items-end{% else %}items-start{% endif %}">
+                    <span class="text-[10px] font-black uppercase text-gray-400 mb-1 px-2">
+                        {{ msg.sender.username }} • {{ msg.timestamp|date:"H:i" }}
+                    </span>
+                    <div class="p-4 rounded-2xl max-w-xs shadow-sm font-medium
+                        {% if msg.sender == user %}bg-yellow-400 text-white rounded-tr-none{% else %}bg-sky-100 text-gray-800 rounded-tl-none{% endif %}">
+                        {% if msg.image %}
+                            <img src="{{ msg.image.url }}" class="rounded-lg mb-2 max-w-full">
+                        {% endif %}
+                        {{ msg.content }}
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+
+        <form method="POST" enctype="multipart/form-data" class="p-4 bg-white border-t flex items-center gap-3">
+            {% csrf_token %}
+            <label class="cursor-pointer text-sky-500 hover:text-sky-700 transition">
+                <i class="fas fa-paperclip text-xl"></i>
+                <input type="file" name="image" class="hidden" accept="image/*">
+            </label>
+            <input type="text" name="message" placeholder="Écrire à l'équipe..."
+                   class="flex-1 bg-gray-100 border-none rounded-2xl px-6 py-3 focus:ring-2 focus:ring-yellow-500 outline-none font-medium">
+            <button type="submit" class="bg-yellow-500 text-white px-6 py-3 rounded-2xl font-black uppercase text-xs tracking-widest shadow-md hover:bg-yellow-600 transition">
+                Envoyer
+            </button>
+        </form>
+    </div>
+
+    <script>
+        // Auto-scroll vers le bas au chargement
+        const chatWindow = document.getElementById('chat-messages');
+        chatWindow.scrollTop = chatWindow.scrollHeight;
+    </script>
+</body>
+</html>

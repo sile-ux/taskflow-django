@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paramètres</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="bg-sky-100 min-h-screen flex items-center justify-center">
+    <div class="max-w-4xl w-full bg-white shadow-lg rounded-lg p-8 m-4">
+
+        <div class="mb-4">
+            <a href="{% url 'admin_dashboard' %}" class="text-sky-500 hover:text-sky-700 font-bold text-sm">
+                <i class="fas fa-arrow-left"></i> Retour au Dashboard
+            </a>
+        </div>
+
+        <h1 class="text-4xl font-bold text-center text-yellow-500 mb-8">Paramètres</h1>
+
+        <section class="mb-8">
+            <h2 class="text-2xl font-semibold text-gray-800 mb-4">Profil Utilisateur</h2>
+            <form method="POST" enctype="multipart/form-data" class="bg-sky-50 p-4 rounded-lg border border-sky-200">
+                {% csrf_token %}
+                <div class="flex items-center space-x-4 mb-4">
+                    <img id="avatar-preview" src="{% if user.avatar %}{{ user.avatar.url }}{% else %}https://via.placeholder.com/100{% endif %}" alt="Avatar" class="w-16 h-16 rounded-full object-cover">
+                    <div>
+                        <label for="avatar-input" class="block text-sm font-medium text-gray-700">Changer Avatar</label>
+                        <input type="file" name="avatar" id="avatar-input" accept="image/*" class="mt-1 block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-yellow-500 file:text-white hover:file:bg-yellow-600">
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label for="name" class="block text-sm font-medium text-gray-700">Nom</label>
+                        <input type="text" name="username" id="name" value="{{ user.username }}" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-yellow-500 focus:border-yellow-500">
+                    </div>
+                    <div>
+                        <label for="email" class="block text-sm font-medium text-gray-700">Email</label>
+                        <input type="email" name="email" id="email" value="{{ user.email }}" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-yellow-500 focus:border-yellow-500">
+                    </div>
+                </div>
+                <button type="submit" name="save_profile" id="save-profile" class="mt-4 px-6 py-2 bg-yellow-500 text-white font-semibold rounded-lg hover:bg-yellow-600 transition duration-300">Sauvegarder Profil</button>
+            </form>
+        </section>
+
+        <section class="mb-8">
+            <h2 class="text-2xl font-semibold text-gray-800 mb-4">Notifications</h2>
+            <div class="bg-sky-50 p-4 rounded-lg border border-sky-200 space-y-4">
+                <div class="flex items-center justify-between">
+                    <span class="text-gray-700">Notifications par email pour nouvelles tâches</span>
+                    <input type="checkbox" id="email-tasks" class="toggle-checkbox" checked>
+                    <label for="email-tasks" class="toggle-label"></label>
+                </div>
+                <div class="flex items-center justify-between">
+                    <span class="text-gray-700">Notifications par email pour mises à jour de projets</span>
+                    <input type="checkbox" id="email-projects" class="toggle-checkbox">
+                    <label for="email-projects" class="toggle-label"></label>
+                </div>
+                <div class="flex items-center justify-between">
+                    <span class="text-gray-700">Rappels quotidiens</span>
+                    <input type="checkbox" id="daily-reminders" class="toggle-checkbox" checked>
+                    <label for="daily-reminders" class="toggle-label"></label>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-8">
+            <h2 class="text-2xl font-semibold text-gray-800 mb-4">Sécurité</h2>
+            <form method="POST" class="bg-sky-50 p-4 rounded-lg border border-sky-200">
+                {% csrf_token %}
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                    <div>
+                        <label for="current-password" class="block text-sm font-medium text-gray-700">Mot de passe actuel</label>
+                        <input type="password" name="old_password" id="current-password" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-yellow-500 focus:border-yellow-500">
+                    </div>
+                    <div>
+                        <label for="new-password" class="block text-sm font-medium text-gray-700">Nouveau mot de passe</label>
+                        <input type="password" name="new_password" id="new-password" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-yellow-500 focus:border-yellow-500">
+                    </div>
+                </div>
+                <button type="submit" name="change_password" id="change-password" class="px-6 py-2 bg-yellow-500 text-white font-semibold rounded-lg hover:bg-yellow-600 transition duration-300">Changer Mot de Passe</button>
+            </form>
+        </section>
+
+        <section class="mb-8">
+            <h2 class="text-2xl font-semibold text-gray-800 mb-4">Paramètres de l'Application</h2>
+            <div class="bg-sky-50 p-4 rounded-lg border border-sky-200 space-y-4">
+                <div class="flex items-center justify-between">
+                    <span class="text-gray-700">Vue par défaut des projets</span>
+                    <select id="default-view" class="px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-yellow-500 focus:border-yellow-500">
+                        <option value="list">Liste</option>
+                        <option value="grid">Grille</option>
+                        <option value="kanban">Kanban</option>
+                    </select>
+                </div>
+                <div class="flex items-center justify-between">
+                    <span class="text-gray-700">Langue</span>
+                    <select id="language" class="px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-yellow-500 focus:border-yellow-500">
+                        <option value="fr">Français</option>
+                        <option value="en">Anglais</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+
+
+        <section>
+            <h2 class="text-2xl font-semibold text-gray-800 mb-4">Actions</h2>
+            <div class="bg-red-50 p-4 rounded-lg border border-red-200">
+                <button id="delete-account" class="px-6 py-2 bg-red-500 text-white font-semibold rounded-lg hover:bg-red-600 transition duration-300">Supprimer le Compte</button>
+            </div>
+        </section>
+    </div>
+
+    <div id="modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center hidden">
+        <div class="bg-white p-6 rounded-lg shadow-lg max-w-sm w-full">
+            <h3 class="text-lg font-semibold mb-4">Confirmer l'Action</h3>
+            <p id="modal-message" class="mb-4">Êtes-vous sûr de vouloir effectuer cette action ?</p>
+            <div class="flex justify-end space-x-2">
+                <button id="modal-cancel" class="px-4 py-2 bg-gray-300 text-gray-700 rounded-lg">Annuler</button>
+                <button id="modal-confirm" class="px-4 py-2 bg-yellow-500 text-white rounded-lg">Confirmer</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Éléments DOM
+        const avatarInput = document.getElementById('avatar-input');
+        const avatarPreview = document.getElementById('avatar-preview');
+        const saveProfileBtn = document.getElementById('save-profile');
+        const changePasswordBtn = document.getElementById('change-password');
+        const deleteAccountBtn = document.getElementById('delete-account');
+        const modal = document.getElementById('modal');
+        const modalMessage = document.getElementById('modal-message');
+        const modalCancel = document.getElementById('modal-cancel');
+        const modalConfirm = document.getElementById('modal-confirm');
+
+        // Styles pour les toggles (simples switches)
+        const style = document.createElement('style');
+        style.textContent = `
+            .toggle-checkbox {
+                display: none;
+            }
+            .toggle-label {
+                position: relative;
+                display: inline-block;
+                width: 50px;
+                height: 24px;
+                background-color: #ccc;
+                border-radius: 24px;
+                cursor: pointer;
+                transition: background-color 0.3s;
+            }
+            .toggle-label::after {
+                content: '';
+                position: absolute;
+                top: 2px;
+                left: 2px;
+                width: 20px;
+                height: 20px;
+                background-color: white;
+                border-radius: 50%;
+                transition: transform 0.3s;
+            }
+            .toggle-checkbox:checked + .toggle-label {
+                background-color: #eab308;
+            }
+            .toggle-checkbox:checked + .toggle-label::after {
+                transform: translateX(26px);
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Changer l'avatar
+        avatarInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = (event) => {
+                    avatarPreview.src = event.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // Sauvegarder le profil (Simulé pour le front)
+        saveProfileBtn.addEventListener('click', () => {
+            showNotification('Profil sauvegardé avec succès !', 'success');
+        });
+
+        // Changer le mot de passe
+        changePasswordBtn.addEventListener('click', () => {
+            const current = document.getElementById('current-password').value;
+            const newPass = document.getElementById('new-password').value;
+            if (current && newPass) {
+                showNotification('Mot de passe changé avec succès !', 'success');
+                // En Django, le formulaire sera soumis, mais on garde ton effet visuel
+            } else {
+                showNotification('Veuillez remplir tous les champs.', 'error');
+            }
+        });
+
+        // Supprimer le compte
+        deleteAccountBtn.addEventListener('click', () => {
+            modalMessage.textContent = 'Êtes-vous sûr de vouloir supprimer votre compte ? Cette action est irréversible.';
+            modal.classList.remove('hidden');
+            modalConfirm.onclick = () => {
+                showNotification('Compte supprimé.', 'success');
+                modal.classList.add('hidden');
+            };
+        });
+
+        // Fermer le modal
+        modalCancel.addEventListener('click', () => {
+            modal.classList.add('hidden');
+        });
+
+        // Fonction pour afficher des notifications dynamiques
+        function showNotification(message, type) {
+            const notification = document.createElement('div');
+            notification.className = `fixed top-4 right-4 px-4 py-2 rounded-lg text-white z-50 ${type === 'success' ? 'bg-green-500' : 'bg-red-500'} shadow-lg transition-opacity duration-300`;
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            setTimeout(() => {
+                notification.style.opacity = '0';
+                setTimeout(() => document.body.removeChild(notification), 300);
+            }, 3000);
+        }
+
+        // Sauvegarder automatiquement les sélections (simulé)
+        document.querySelectorAll('select').forEach(select => {
+            select.addEventListener('change', () => {
+                showNotification('Paramètre mis à jour.', 'success');
+            });
+        });
+
+        // Sauvegarder les toggles (simulé)
+        document.querySelectorAll('.toggle-checkbox').forEach(checkbox => {
+            checkbox.addEventListener('change', () => {
+                showNotification('Préférence mise à jour.', 'success');
+            });
+        });
+    </script>
+</body>
+</html>

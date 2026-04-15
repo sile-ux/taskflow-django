@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="bg-gray-50 flex items-center justify-center min-h-screen p-4">
+    <div class="max-w-md w-full bg-white shadow-2xl rounded-[2rem] overflow-hidden">
+
+        <div class="bg-sky-500 p-8 text-center text-white">
+            <h2 class="text-2xl font-black uppercase tracking-widest">Soumission</h2>
+            <p class="mt-2 text-sky-100 italic">Tâche : {{ task.title }}</p>
+
+        </div>
+
+        <div class="p-8">
+            <form method="POST" enctype="multipart/form-data" class="space-y-6">
+                {% csrf_token %}
+
+                <div class="space-y-2">
+                    <label class="block text-xs font-black text-gray-500 uppercase tracking-widest">Capture d'écran</label>
+                    <div class="p-3 bg-gray-50 border-2 border-dashed border-gray-100 rounded-xl">
+                        {{ form.image_proof }}
+                    </div>
+                </div>
+
+                <div class="space-y-2">
+                    <label class="block text-xs font-black text-gray-500 uppercase tracking-widest">Rapport (PDF)</label>
+                    <div class="p-3 bg-gray-50 border-2 border-gray-100 rounded-xl">
+                        {{ form.file_proof }}
+                    </div>
+                </div>
+
+                <button type="submit" style="background-color: #D4AF37;" class="w-full text-white py-4 rounded-xl font-black uppercase tracking-widest shadow-lg">
+                    Valider la mission
+                </button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

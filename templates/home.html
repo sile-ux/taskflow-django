@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plateforme de Gestion de Tâches et Projets</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+     <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'gold': '#FFD700',
+                        'sky-blue': '#87CEEB',
+                    }
+                }
+            }
+        }
+    </script>
+     <style>
+        /* Styles personnalisés pour le carrousel */
+        .carousel {
+            overflow: hidden;
+            position: relative;
+        }
+        .carousel-inner {
+            display: flex;
+            transition: transform 0.5s ease;
+        }
+        .carousel-item {
+            min-width: 100%;
+            box-sizing: border-box;
+        }
+        .carousel-indicators {
+            display: flex;
+            justify-content: center;
+            margin-top: 10px;
+        }
+        .indicator {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: #ccc;
+            margin: 0 5px;
+            cursor: pointer;
+        }
+        .indicator.active {
+            background-color: #FFD700;
+        }
+    </style>
+</head>
+<body class="bg-white text-gray-800 font-sans">
+
+<!-- Navbar -->
+<nav class="fixed top-0 left-0 w-full bg-sky-blue shadow-lg z-50">
+  <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+    <div class="text-gold font-bold text-xl">Taskflow</div>
+    <ul class="hidden md:flex space-x-6">
+      <li><a href="#home" class="text-white hover:text-gold transition">Accueil</a></li>
+      <li><a href="#features" class="text-white hover:text-gold transition">Fonctionnalités</a></li>
+      <li><a href="#about" class="text-white hover:text-gold transition">À propos</a></li>
+      <li><a href="#contact" class="text-white hover:text-gold transition">Contact</a></li>
+    </ul>
+    <div class="space-x-2">
+      <a href="{% url 'login' %}" class="bg-gold text-white px-4 py-2 rounded hover:bg-yellow-500 transition">Connexion</a>
+      <a href="{% url 'register' %}" class="bg-white text-sky-blue px-4 py-2 rounded border border-sky-blue hover:bg-sky-blue hover:text-white transition">Inscription</a>
+    </div>
+  </div>
+</nav>
+
+<!-- Section Hero -->
+<section id="home" class="pt-20 bg-gradient-to-r from-white to-sky-blue min-h-screen flex items-center">
+  <div class="container mx-auto px-4 text-center">
+    <h1 class="text-4xl md:text-6xl font-bold text-black mb-4">Gérez vos Tâches et Projets Efficacement</h1>
+    <p class="text-lg md:text-xl text-gray-700 mb-8">Une plateforme intuitive pour organiser, collaborer et réussir vos projets.</p>
+    <a href="{% url 'register' %}" class="bg-gold text-white px-8 py-3 rounded-full text-lg hover:bg-yellow-500 transition transform hover:scale-105">Commencer Maintenant</a>
+  </div>
+</section>
+ <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center text-sky-blue mb-8">Témoignages de Nos Utilisateurs</h2>
+            <div class="carousel max-w-4xl mx-auto">
+                <div class="carousel-inner" id="carousel-inner">
+                    <div class="carousel-item">
+                        <div class="bg-sky-blue p-8 rounded-lg shadow-lg text-center">
+                            <img src="https://via.placeholder.com/100" alt="Utilisateur 1" class="mx-auto mb-4 rounded-full">
+                            <p class="text-white italic">"TaskPro a révolutionné la façon dont nous gérons nos projets. Facile à utiliser et très efficace !"</p>
+                            <p class="text-gold font-bold mt-2">- Marie Dupont, Chef de Projet</p>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <div class="bg-sky-blue p-8 rounded-lg shadow-lg text-center">
+                            <img src="https://via.placeholder.com/100" alt="Utilisateur 2" class="mx-auto mb-4 rounded-full">
+                            <p class="text-white italic">"Une plateforme dynamique qui nous aide à rester organisés et productifs."</p>
+                            <p class="text-gold font-bold mt-2">- Jean Martin, Développeur</p>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <div class="bg-sky-blue p-8 rounded-lg shadow-lg text-center">
+                            <img src="https://via.placeholder.com/100" alt="Utilisateur 3" class="mx-auto mb-4 rounded-full">
+                            <p class="text-white italic">"Le carrousel de fonctionnalités est génial, et l'interface est superbe."</p>
+                            <p class="text-gold font-bold mt-2">- Sophie Leroy, Designer</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="carousel-indicators">
+                    <div class="indicator active" data-slide="0"></div>
+                    <div class="indicator" data-slide="1"></div>
+                    <div class="indicator" data-slide="2"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Fonctionnalités -->
+    <section id="features" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center text-sky-blue mb-12">Fonctionnalités Clés</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white p-6 rounded-lg shadow-lg text-center hover:shadow-xl transition transform hover:scale-105">
+                    <div class="text-gold text-4xl mb-4">📋</div>
+                    <h3 class="text-xl font-bold text-sky-blue mb-2">Gestion des Tâches</h3>
+                    <p class="text-gray-600">Créez, assignez et suivez vos tâches en temps réel.</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-lg text-center hover:shadow-xl transition transform hover:scale-105">
+                    <div class="text-gold text-4xl mb-4">👥</div>
+                    <h3 class="text-xl font-bold text-sky-blue mb-2">Collaboration</h3>
+                    <p class="text-gray-600">Travaillez en équipe avec des outils de partage et de communication intégrés.</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-lg text-center hover:shadow-xl transition transform hover:scale-105">
+                    <div class="text-gold text-4xl mb-4">📊</div>
+                    <h3 class="text-xl font-bold text-sky-blue mb-2">Rapports et Analyses</h3>
+                    <p class="text-gray-600">Générez des rapports détaillés pour suivre la progression de vos projets.</p>
+                </div>
+                 <div class="bg-white p-6 rounded-lg shadow-lg text-center hover:shadow-xl transition transform hover:scale-105">
+                    <div class="text-gold text-4xl mb-4">🕐</div>
+                    <h3 class="text-xl font-bold text-sky-blue mb-2">Gain en temps</h3>
+                    <p class="text-gray-600">Travailler sur une tel plateforme permet au etudiant et meme a l'administration d'avoir un gain en temps.</p>
+                </div>
+                 <div class="bg-white p-6 rounded-lg shadow-lg text-center hover:shadow-xl transition transform hover:scale-105">
+                    <div class="text-gold text-4xl mb-4">🏭</div>
+                    <h3 class="text-xl font-bold text-sky-blue mb-2">productivite</h3>
+                    <p class="text-gray-600">aces en temps reel et en tous lieux sur l'avancement des differentes taches.</p>
+                </div>
+                 <div class="bg-white p-6 rounded-lg shadow-lg text-center hover:shadow-xl transition transform hover:scale-105">
+                    <div class="text-gold text-4xl mb-4">💌</div>
+                    <h3 class="text-xl font-bold text-sky-blue mb-2">communication</h3>
+                    <p class="text-gray-600">Travaillez en équipe avec des outils de partage et de communication intégrés.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section À Propos -->
+    <section id="about" class="py-16 bg-sky-blue">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-3xl font-bold text-white mb-8">À Propos de Taskflow</h2>
+            <p class="text-white text-lg max-w-2xl mx-auto">Taskflow est une plateforme moderne conçue pour simplifier la gestion de tâches et
+                de projets. Avec une interface dynamique et des couleurs apaisantes
+                (blanc, or, bleu ciel), elle offre une expérience utilisateur exceptionnelle et permet non seulement aux
+                etudiants mais aussi a leur administration de mieux suivre
+                les avancer des projets mais aussi de s'entre aider.</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact" class="bg-gray-800 text-white py-8">
+        <div class="container mx-auto px-4 text-center">
+            <p>&copy; 2023 Taskflow. Tous droits réservés.</p>
+            <div class="mt-4 space-x-4">
+                <a href="#" class="hover:text-gold transition">Politique de Confidentialité</a>
+                <a href="#" class="hover:text-gold transition">Conditions d'Utilisation</a>
+                <a href="#" class="hover:text-gold transition">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+
+    <script>
+        const carouselInner = document.getElementById('carousel-inner');
+        const indicators = document.querySelectorAll('.indicator');
+        let currentIndex = 0;
+
+        function updateCarousel() {
+            carouselInner.style.transform = `translateX(-${currentIndex * 100}%)`;
+            indicators.forEach((ind, index) => {
+                ind.classList.toggle('active', index === currentIndex);
+            });
+        }
+
+        indicators.forEach((indicator, index) => {
+            indicator.addEventListener('click', () => {
+                currentIndex = index;
+                updateCarousel();
+            });
+        });
+
+        // Auto-slide toutes les 5 secondes
+        setInterval(() => {
+            currentIndex = (currentIndex + 1) % indicators.length;
+            updateCarousel();
+        }, 5000);
+    </script>
+</body>
+</html>

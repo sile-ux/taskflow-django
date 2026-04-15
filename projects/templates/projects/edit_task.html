@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow | Modifier Tâche</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="bg-sky-50 min-h-screen flex items-center justify-center p-6">
+
+    <div class="max-w-2xl w-full bg-white rounded-[3rem] shadow-2xl border-t-[12px] border-[#D4AF37] overflow-hidden">
+        <div class="p-10">
+            <div class="flex justify-between items-center mb-8">
+                <div>
+                    <h1 class="text-3xl font-black text-gray-800 uppercase tracking-tighter">Modifier la Tâche</h1>
+                    <p class="text-sky-500 font-bold text-xs uppercase tracking-widest">Édition & Réaffectation</p>
+                </div>
+                <div class="w-12 h-12 bg-sky-100 rounded-2xl flex items-center justify-center text-sky-500 shadow-inner">
+                    <i class="fas fa-edit text-xl"></i>
+                </div>
+            </div>
+
+            <form method="POST" class="space-y-6">
+                {% csrf_token %}
+
+                {% for field in form %}
+                <div class="space-y-2">
+                    <label class="block text-[10px] font-black uppercase text-gray-400 tracking-[0.2em] ml-2">
+                        {{ field.label }}
+                    </label>
+                    <div class="relative">
+                        {{ field }}
+                    </div>
+                    {% if field.errors %}
+                        <p class="text-red-500 text-xs font-bold mt-1">{{ field.errors.0 }}</p>
+                    {% endif %}
+                </div>
+                {% endfor %}
+
+                <div class="pt-6 flex gap-4">
+                    <a href="{% url 'task_list' %}" class="flex-1 text-center bg-gray-100 text-gray-500 py-4 rounded-2xl font-black uppercase text-xs tracking-widest hover:bg-gray-200 transition">
+                        Annuler
+                    </a>
+                    <button type="submit" class="flex-[2] bg-[#D4AF37] text-white py-4 rounded-2xl font-black uppercase text-xs tracking-widest shadow-lg shadow-yellow-200 hover:brightness-110 active:scale-95 transition">
+                        Enregistrer les modifications
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <style>
+        /* Style pour forcer le design sur les widgets Django */
+        input, select, textarea {
+            width: 100%;
+            padding: 1rem 1.5rem;
+            background-color: #f8fafc;
+            border: 2px solid #f1f5f9;
+            border-radius: 1.25rem;
+            font-weight: 600;
+            color: #1e293b;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+        input:focus, select:focus, textarea:focus {
+            border-color: #D4AF37;
+            background-color: white;
+            box-shadow: 0 10px 15px -3px rgba(212, 175, 55, 0.1);
+        }
+    </style>
+</body>
+</html>

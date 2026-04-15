@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Membre | taskflow</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'gold': '#D4AF37',
+                        'sky-blue-custom': '#0ea5e9',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50">
+    <nav class="bg-sky-500 p-4 text-white flex justify-between items-center shadow-lg">
+        <h1 class="font-black text-xl italic uppercase tracking-wider">Taskflow</h1>
+        <div class="flex items-center gap-6">
+            <span class="font-bold"><i class="fas fa-user-circle mr-2"></i>{{ user.username }}</span>
+            <form action="{% url 'logout' %}" method="post" class="inline">
+                {% csrf_token %}
+                <button type="submit" class="bg-white text-sky-500 px-4 py-2 rounded-lg font-bold text-sm hover:bg-gray-100 transition">
+                    Déconnexion
+                </button>
+            </form>
+        </div>
+    </nav>
+
+    <main class="max-w-6xl mx-auto mt-10 p-6">
+        <div class="flex justify-between items-center mb-8">
+            <h2 class="text-3xl font-black text-gray-800 uppercase">Mes Missions</h2>
+            <div class="bg-sky-100 text-sky-600 px-4 py-2 rounded-full font-bold">
+                {{ tasks.count }} Tâche(s) assignée(s)
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {% for task in tasks %}
+            <div class="bg-white rounded-2xl shadow-xl overflow-hidden border-t-8 border-gold flex flex-col">
+                <div class="p-6 flex-grow">
+                    <div class="flex justify-between items-start mb-4">
+                        <h3 class="text-xl font-bold text-gray-800 leading-tight">{{ task.title }}</h3>
+                        <span class="bg-sky-100 text-sky-600 text-xs font-black px-3 py-1 rounded-full uppercase">
+                            {{ task.get_status_display }}
+                        </span>
+                    </div>
+
+                    <p class="text-xs font-bold text-sky-500 uppercase mb-2 tracking-widest">Projet : {{ task.project.name }}</p>
+                    <p class="text-gray-600 mb-6 text-sm italic">"{{ task.description|truncatewords:20 }}"</p>
+
+                    <div class="flex items-center text-xs text-red-500 font-bold mb-6">
+                        <i class="fas fa-clock mr-2"></i> Date limite : {{ task.deadline|default:"ASAP" }}
+                    </div>
+                </div>
+
+                <div class="p-4 bg-gray-50 border-t border-gray-100">
+                    <a href="{% url 'submit_proof' task.id %}"
+                       class="block w-full text-center bg-gold hover:bg-yellow-600 text-white font-black py-3 rounded-xl transition-all transform active:scale-95 uppercase text-sm tracking-widest shadow-md">
+                        <i class="fas fa-upload mr-2"></i> Soumettre mon travail
+                    </a>
+                    <br>
+
+      {% if task.project %}
+    <a href="{% url 'chat_room' task.project.id %}"
+       class="px-4 bg-sky-500 hover:bg-sky-600 text-white flex items-center justify-center rounded-xl transition shadow-md">
+        <i class="fas fa-comments text-lg"></i>
+    </a>
+    {% endif %}
+            </div>
+            {% empty %}
+            <div class="col-span-full text-center py-24 bg-white rounded-3xl border-4 border-dashed border-gray-100">
+                <i class="fas fa-tasks text-gray-200 text-7xl mb-6"></i>
+                <p class="text-gray-400 text-xl font-bold italic">Aucune mission ne vous attend pour le moment.</p>
+            </div>
+            {% endfor %}
+        </div>
+    </main>
+</body>
+</html>

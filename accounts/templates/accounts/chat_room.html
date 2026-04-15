@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat Room</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-sky-100 min-h-screen flex items-center justify-center">
+    <div class="max-w-4xl w-full bg-white shadow-lg rounded-lg p-8 m-4 flex flex-col h-96">
+        <h1 class="text-4xl font-bold text-center text-yellow-500 mb-4">Chat Room</h1>
+
+        <!-- Chat Messages Area -->
+        <div id="chat-messages" class="flex-1 overflow-y-auto bg-sky-50 p-4 rounded-lg border border-sky-200 mb-4 space-y-2">
+            <!-- Messages will be appended here -->
+        </div>
+
+        <!-- Message Input Area -->
+        <div class="flex items-center space-x-2">
+            <input type="text" id="message-input" placeholder="Tapez votre message..." class="flex-1 px-4 py-2 border border-sky-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-yellow-500">
+            <input type="file" id="image-input" accept="image/*" class="hidden">
+            <button id="image-button" class="px-4 py-2 bg-yellow-500 text-white rounded-lg hover:bg-yellow-600 transition duration-300">📎 Image</button>
+            <button id="send-button" class="px-6 py-2 bg-yellow-500 text-white font-semibold rounded-lg hover:bg-yellow-600 transition duration-300">Envoyer</button>
+        </div>
+    </div>
+
+    <script>
+        // DOM Elements
+        const chatMessages = document.getElementById('chat-messages');
+        const messageInput = document.getElementById('message-input');
+        const imageInput = document.getElementById('image-input');
+        const imageButton = document.getElementById('image-button');
+        const sendButton = document.getElementById('send-button');
+
+        // Simulate username (in a real app, this would come from authentication)
+        const currentUser = 'Utilisateur'; // Change this dynamically if needed
+
+        // Function to add a message to the chat
+        function addMessage(content, isImage = false, sender = currentUser) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `p-2 rounded-lg max-w-xs ${sender === currentUser ? 'bg-yellow-200 self-end ml-auto' : 'bg-white self-start mr-auto'} shadow-sm`;
+
+            if (isImage) {
+                const img = document.createElement('img');
+                img.src = content;
+                img.className = 'max-w-full h-auto rounded';
+                messageDiv.appendChild(img);
+            } else {
+                messageDiv.textContent = `${sender}: ${content}`;
+            }
+
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight; // Auto-scroll to bottom
+        }
+
+        // Handle sending text message
+        sendButton.addEventListener('click', () => {
+            const message = messageInput.value.trim();
+            if (message) {
+                addMessage(message);
+                messageInput.value = '';
+                // Simulate receiving a reply after 1-3 seconds for dynamism
+                setTimeout(() => {
+                    const replies = ['Salut !', 'Comment ça va ?', 'Super idée !', 'Merci pour l\'info.'];
+                    const randomReply = replies[Math.floor(Math.random() * replies.length)];
+                    addMessage(randomReply, false, 'Autre Utilisateur');
+                }, Math.random() * 2000 + 1000);
+            }
+        });
+
+        // Allow sending message on Enter key
+        messageInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                sendButton.click();
+            }
+        });
+
+        // Handle image upload
+        imageButton.addEventListener('click', () => {
+            imageInput.click();
+        });
+
+        imageInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = (event) => {
+                    addMessage(event.target.result, true);
+                    // Simulate a reply with an image occasionally
+                    if (Math.random() > 0.7) {
+                        setTimeout(() => {
+                            addMessage('https://via.placeholder.com/150', true, 'Autre Utilisateur'); // Placeholder image
+                        }, Math.random() * 2000 + 1000);
+                    }
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // Initial welcome message for dynamism
+        setTimeout(() => {
+            addMessage('Bienvenue dans le chat !', false, 'Système');
+        }, 500);
+    </script>
+</body>
+</html>

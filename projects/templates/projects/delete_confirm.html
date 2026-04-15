@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="bg-red-50 min-h-screen flex items-center justify-center p-6">
+    <div class="max-w-md w-full bg-white rounded-[2.5rem] p-10 shadow-2xl text-center border-b-8 border-red-500">
+        <div class="w-20 h-20 bg-red-100 text-red-500 rounded-full flex items-center justify-center mx-auto mb-6 text-3xl animate-pulse">
+            <i class="fas fa-exclamation-triangle"></i>
+        </div>
+        <h2 class="text-2xl font-black text-gray-800 uppercase mb-2">Confirmation</h2>
+        <p class="text-gray-500 mb-8 font-medium">
+            Êtes-vous sûr de vouloir supprimer {{ type }} <br>
+            <span class="text-red-600 font-black">"{{ obj.title }}{{ obj.name }}"</span> ?
+        </p>
+
+        <form method="POST" class="flex flex-col gap-3">
+            {% csrf_token %}
+            <button type="submit" class="w-full bg-red-500 text-white py-4 rounded-2xl font-black uppercase text-xs tracking-widest hover:bg-red-600 transition shadow-lg">
+                Oui, supprimer définitivement
+            </button>
+            <a href="javascript:history.back()" class="w-full bg-gray-100 text-gray-500 py-4 rounded-2xl font-black uppercase text-xs tracking-widest hover:bg-gray-200 transition">
+                Non, annuler
+            </a>
+        </form>
+    </div>
+</body>
+</html>

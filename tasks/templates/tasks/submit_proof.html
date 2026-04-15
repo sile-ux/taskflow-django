@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% block content %}
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+<div class="min-h-screen bg-slate-50 flex items-center justify-center p-6">
+    <div class="max-w-xl w-full bg-white shadow-2xl rounded-[2rem] overflow-hidden border border-gray-100">
+
+        <div class="bg-sky-500 p-8 text-center text-white relative">
+            <h2 class="text-3xl font-black uppercase tracking-tighter">Validation de Mission</h2>
+            <div class="mt-2 inline-block px-4 py-1 bg-white/20 rounded-full text-xs font-bold uppercase">
+                ID Tâche: #{{ task.id }}
+            </div>
+            <p class="mt-4 text-sky-100 italic font-medium">"{{ task.title }}"</p>
+        </div>
+
+        <div class="p-10">
+            <form method="POST" enctype="multipart/form-data" class="space-y-8">
+                {% csrf_token %}
+
+                <div class="space-y-3">
+                    <label class="flex items-center text-sm font-black text-gray-700 uppercase tracking-widest">
+                        <i class="fas fa-camera text-sky-500 mr-2"></i> Capture d'écran
+                    </label>
+                    <div class="flex flex-col items-center justify-center border-2 border-dashed border-gray-200 rounded-2xl p-6 bg-gray-50 hover:border-sky-400 transition-colors">
+                        <div class="w-full overflow-hidden text-sm text-gray-500">
+                            {{ form.image_proof }}
+                        </div>
+                        <p class="text-[10px] text-gray-400 mt-2 uppercase font-bold">JPG, PNG (Max 5Mo)</p>
+                    </div>
+                </div>
+
+                <div class="space-y-3">
+                    <label class="flex items-center text-sm font-black text-gray-700 uppercase tracking-widest">
+                        <i class="fas fa-file-pdf text-red-500 mr-2"></i> Rapport Final (PDF)
+                    </label>
+                    <div class="w-full flex items-center p-4 border-2 border-gray-100 rounded-2xl bg-gray-50 focus-within:border-sky-500">
+                        <div class="flex-grow overflow-hidden text-sm text-gray-500">
+                            {{ form.file_proof }}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pt-6 space-y-4">
+                    <button type="submit"
+                            style="background-color: #D4AF37;"
+                            class="w-full hover:brightness-110 text-white py-4 rounded-xl font-black text-sm uppercase tracking-widest shadow-lg transform active:scale-95 transition-all">
+                        <i class="fas fa-check-circle mr-2"></i> Confirmer l'envoi
+                    </button>
+
+                    <a href="{% url 'member_dashboard' %}" class="block text-center text-gray-400 font-bold hover:text-sky-500 transition-colors text-[10px] uppercase tracking-[0.2em]">
+                        <i class="fas fa-arrow-left mr-1"></i> Annuler et retourner
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

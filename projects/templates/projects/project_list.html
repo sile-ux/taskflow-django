@@ -1,0 +1,62 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="bg-gray-50 p-8">
+    <div class="max-w-6xl mx-auto">
+        <div class="flex justify-between items-center mb-8">
+            <h1 class="text-3xl font-black text-gray-800 uppercase italic">Gestion des Projets</h1>
+            <a href="{% url 'admin_dashboard' %}" class="bg-sky-500 text-white px-6 py-2 rounded-xl font-bold">Retour</a>
+        </div>
+
+        <div class="mb-8">
+    <form method="GET" class="flex gap-4">
+        <div class="relative flex-1">
+            <span class="absolute inset-y-0 left-0 pl-4 flex items-center text-gray-400">
+                <i class="fas fa-search"></i>
+            </span>
+            <input type="text" name="search" value="{{ search_query|default:'' }}"
+                   placeholder="Rechercher un projet ou un membre..."
+                   class="w-full pl-12 pr-4 py-4 bg-white border-2 border-gray-100 rounded-2xl focus:border-sky-500 focus:ring-0 transition font-medium shadow-sm">
+        </div>
+        <button type="submit" class="bg-sky-500 text-white px-8 py-4 rounded-2xl font-black uppercase text-xs tracking-widest shadow-lg hover:bg-sky-600 transition">
+            Filtrer
+        </button>
+        {% if search_query %}
+            <a href="?" class="bg-gray-100 text-gray-400 px-6 py-4 rounded-2xl flex items-center hover:bg-gray-200 transition">
+                <i class="fas fa-times"></i>
+            </a>
+        {% endif %}
+    </form>
+</div>
+
+        <div class="bg-white rounded-[2rem] shadow-xl overflow-hidden border border-gray-100">
+            <table class="w-full text-left">
+                <thead class="bg-sky-500 text-white">
+                    <tr>
+                        <th class="p-6 font-black uppercase text-[10px]">Nom</th>
+                        <th class="p-6 font-black uppercase text-[10px]">Description</th>
+                        <th class="p-6 font-black uppercase text-[10px] text-center">Actions</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-100">
+                    {% for project in projects %}
+                    <tr class="hover:bg-sky-50 transition">
+                        <td class="p-6 font-bold text-gray-800">{{ project.name }}</td>
+                        <td class="p-6 text-gray-500 text-sm italic">{{ project.description|truncatewords:10 }}</td>
+                        <td class="p-6 text-center space-x-4">
+                            <a href="{% url 'edit_project' project.pk %}" class="text-sky-500 hover:scale-110 inline-block"><i class="fas fa-edit"></i></a>
+                            <a href="{% url 'delete_project' project.pk %}" onclick="return confirm('Supprimer ?')" class="text-red-500 hover:scale-110 inline-block"><i class="fas fa-trash"></i></a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,245 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taskflow | Gestion de Projets</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'gold': '#D4AF37',
+                        'sky-blue-custom': '#0EA5E9',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .carousel-container { overflow: hidden; position: relative; width: 100%; border-radius: 1rem; height: 280px; } /* Taille diminuée */
+        .carousel-wrapper { display: flex; transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1); }
+        .carousel-slide {
+            min-width: 100%;
+            height: 280px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 1.5rem;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+        /* Overlay pour lire le texte sur les images */
+        .carousel-slide::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1;
+        }
+        .carousel-content { position: relative; z-index: 2; }
+        .bg-gold { background-color: #D4AF37; }
+    </style>
+</head>
+<body class="bg-white text-gray-800 font-sans">
+
+<nav class="fixed top-0 left-0 w-full bg-sky-blue-custom shadow-lg z-50">
+  <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+    <div class="text-white font-extrabold text-2xl tracking-tighter italic italic">TASKFLOW</div>
+    <ul class="hidden md:flex space-x-6">
+      <li><a href="#home" class="text-white hover:text-gold transition font-medium">Accueil</a></li>
+      <li><a href="#about" class="text-white hover:text-gold transition font-medium">À Propos</a></li>
+      <li><a href="#features" class="text-white hover:text-gold transition font-medium">Fonctionnalités</a></li>
+      <li><a href="#temoignages" class="text-white hover:text-gold transition font-medium">Témoignages</a></li>
+      <li><a href="#contact" class="text-white hover:text-gold transition font-medium">Contact</a></li>
+    </ul>
+    <div class="space-x-2">
+      <a href="{% url 'login' %}" class="bg-gold text-white px-5 py-2 rounded-lg font-bold hover:bg-yellow-600 transition shadow-md">Connexion</a>
+    </div>
+  </div>
+</nav>
+
+<section id="home"
+         class="relative pt-32 pb-16 min-h-screen flex items-center bg-cover bg-center bg-no-repeat"
+         style="background-image: url('https://images.unsplash.com/photo-1497215728101-856f4ea42174?q=80&w=1600');">
+
+  <div class="absolute inset-0 bg-black/20 z-10"></div>
+
+  <div class="container mx-auto px-4 flex flex-col md:flex-row items-center gap-12 relative z-20">
+
+    <div class="md:w-1/2 text-left">
+        <h1 class="text-4xl md:text-6xl font-black text-white mb-6 leading-tight">
+            Gérez vos Projets <br>
+            <span class="text-sky-blue-custom italic">avec excellence.</span>
+        </h1>
+        <p class="text-white font-bold text-white-450">
+            Organisez, collaborez et prouvez votre avancement en temps réel sur une interface unique, pensée pour la productivité.
+        </p>
+        <div class="flex flex-wrap gap-4">
+            <a href="{% url 'register' %}"
+               class="bg-gold text-white px-8 py-4 rounded-xl font-bold hover:bg-yellow-600 shadow-lg transition transform hover:-translate-y-1 inline-block uppercase text-sm tracking-wider">
+                Commencer Maintenant
+            </a>
+            <a href="#about"
+               class="bg-white/10 backdrop-blur-md border border-white/20 text-white px-8 py-4 rounded-xl font-bold hover:bg-white/20 transition inline-block uppercase text-sm tracking-wider">
+                En savoir plus
+            </a>
+        </div>
+    </div>
+
+    <div class="md:w-1/2 w-full">
+        <div class="carousel-container shadow-2xl border-4 border-white/20 rounded-2xl overflow-hidden h-[280px]">
+            <div class="flex transition-transform duration-700 ease-in-out h-full" id="project-carousel">
+                <div class="min-w-full h-full relative flex items-center justify-center text-center p-6 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1541888946425-d81bb19240f5?q=80&w=500')">
+                    <div class="absolute inset-0 bg-black/40"></div>
+                    <div class="relative z-10 text-white font-bold text-2xl uppercase tracking-tighter">Génie Civil</div>
+                </div>
+                <div class="min-w-full h-full relative flex items-center justify-center text-center p-6 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=500')">
+                    <div class="absolute inset-0 bg-black/40"></div>
+                    <div class="relative z-10 text-white font-bold text-2xl uppercase tracking-tighter">Développement</div>
+                </div>
+                <div class="min-w-full h-full relative flex items-center justify-center text-center p-6 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?q=80&w=500')">
+                    <div class="absolute inset-0 bg-black/40"></div>
+                    <div class="relative z-10 text-white font-bold text-2xl uppercase tracking-tighter">Événementiel</div>
+                </div>
+                <div class="min-w-full h-full relative flex items-center justify-center text-center p-6 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1561070791-2526d30994b5?q=80&w=500')">
+                    <div class="absolute inset-0 bg-black/40"></div>
+                    <div class="relative z-10 text-white font-bold text-2xl uppercase tracking-tighter">Design Graphique</div>
+                </div>
+                <div class="min-w-full h-full relative flex items-center justify-center text-center p-6 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1523348837708-15d4a09cfac2?q=80&w=500')">
+                    <div class="absolute inset-0 bg-black/40"></div>
+                    <div class="relative z-10 text-white font-bold text-2xl uppercase tracking-tighter">Agro-industrie</div>
+                </div>
+                <div class="min-w-full h-full relative flex items-center justify-center text-center p-6 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=500')">
+                    <div class="absolute inset-0 bg-black/40"></div>
+                    <div class="relative z-10 text-white font-bold text-2xl uppercase tracking-tighter">Éducation</div>
+                </div>
+                <div class="min-w-full h-full relative flex items-center justify-center text-center p-6 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=500')">
+                    <div class="absolute inset-0 bg-black/40"></div>
+                    <div class="relative z-10 text-blue font-bold text-2xl uppercase tracking-tighter">Marketing</div>
+                </div>
+            </div>
+        </div>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="relative py-24 overflow-hidden min-h-[500px] flex items-center">
+
+  <video autoplay muted loop playsinline class="absolute ...">
+    <source src="{% static 'videos/apropos_bg.mp4' %}" type="video/mp4">
+</video>
+
+    <div class="absolute inset-0 bg-black/20 z-10"></div>
+
+    <div class="container mx-auto px-4 relative z-20">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="text-3xl md:text-4xl font-black text-sky-blue-custom mb-6 uppercase tracking-widest">
+                À Propos de Taskflow
+            </h2>
+            <div class="h-1.5 w-24 bg-gold mx-auto mb-10 rounded-full"></div>
+
+            <div class="space-y-6">
+                <p class="text-white text-lg md:text-xl font-semibold leading-relaxed text-justify">
+                    <strong>Taskflow</strong> est une solution logicielle innovante conçue pour combler le fossé entre la planification stratégique et l'exécution opérationnelle. Notre plateforme permet aux chefs de projet de créer des structures de tâches complexes tout en offrant aux membres de l'équipe un espace simplifié pour soumettre leurs livrables.
+                </p>
+                <p class="text-gray-200 text-lg md:text-xl font-medium leading-relaxed text-justify">
+                    Que vous soyez dans le secteur du BTP, de l'informatique ou de l'administration, Taskflow garantit la transparence grâce à son système de <strong>preuves documentées</strong>. Nous transformons la gestion de projet en une expérience visuelle, sécurisée et hautement productive.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+   <section id="features" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center text-sky-blue mb-12">Fonctionnalités Clés</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white p-6 rounded-lg shadow-lg text-center hover:shadow-xl transition transform hover:scale-105">
+                    <div class="text-gold text-4xl mb-4">📋</div>
+                    <h3 class="text-xl font-bold text-sky-blue mb-2">Gestion des Tâches</h3>
+                    <p class="text-gray-600">Créez, assignez et suivez vos tâches en temps réel.</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-lg text-center hover:shadow-xl transition transform hover:scale-105">
+                    <div class="text-gold text-4xl mb-4">👥</div>
+                    <h3 class="text-xl font-bold text-sky-blue mb-2">Collaboration</h3>
+                    <p class="text-gray-600">Travaillez en équipe avec des outils de partage et de communication intégrés.</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-lg text-center hover:shadow-xl transition transform hover:scale-105">
+                    <div class="text-gold text-4xl mb-4">📊</div>
+                    <h3 class="text-xl font-bold text-sky-blue mb-2">Rapports et Analyses</h3>
+                    <p class="text-gray-600">Générez des rapports détaillés pour suivre la progression de vos projets.</p>
+                </div>
+                 <div class="bg-white p-6 rounded-lg shadow-lg text-center hover:shadow-xl transition transform hover:scale-105">
+                    <div class="text-gold text-4xl mb-4">🕐</div>
+                    <h3 class="text-xl font-bold text-sky-blue mb-2">Gain en temps</h3>
+                    <p class="text-gray-600">Travailler sur une tel plateforme permet au etudiant et meme a l'administration d'avoir un gain en temps.</p>
+                </div>
+                 <div class="bg-white p-6 rounded-lg shadow-lg text-center hover:shadow-xl transition transform hover:scale-105">
+                    <div class="text-gold text-4xl mb-4">🏭</div>
+                    <h3 class="text-xl font-bold text-sky-blue mb-2">productivite</h3>
+                    <p class="text-gray-600">aces en temps reel et en tous lieux sur l'avancement des differentes taches.</p>
+                </div>
+                 <div class="bg-white p-6 rounded-lg shadow-lg text-center hover:shadow-xl transition transform hover:scale-105">
+                    <div class="text-gold text-4xl mb-4">💌</div>
+                    <h3 class="text-xl font-bold text-sky-blue mb-2">communication</h3>
+                    <p class="text-gray-600">Travaillez en équipe avec des outils de partage et de communication intégrés.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+<section id="temoignages" class="py-20 bg-white">
+    <div class="container mx-auto px-4 text-center">
+        <h2 class="text-3xl font-bold mb-16 text-gray-800 uppercase">Témoignages</h2>
+        <div class="grid md:grid-cols-3 gap-10">
+            <div class="bg-sky-50 p-8 rounded-2xl relative pt-16 shadow-sm">
+                <img src="{% static 'images/temoin1.jpg' %}" class="w-20 h-20 rounded-full border-4 border-white absolute -top-10 left-1/2 transform -translate-x-1/2">
+                <p class="text-gray-600 italic">"Taskflow a révolutionné notre suivi de chantier."</p>
+                <h4 class="mt-4 font-bold text-sky-blue-custom">MBATOWA Jean E.</h4>
+            </div>
+            <div class="bg-sky-50 p-8 rounded-2xl relative pt-16 shadow-sm">
+                <img src="{% static 'images/temoin2.jpg' %}" class="w-20 h-20 rounded-full border-4 border-white absolute -top-10 left-1/2 transform -translate-x-1/2">
+                <p class="text-gray-600 italic">"L'interface est intuitive et très pro."</p>
+                <h4 class="mt-4 font-bold text-sky-blue-custom">CHANEN J.</h4>
+            </div>
+            <div class="bg-sky-50 p-8 rounded-2xl relative pt-16 shadow-sm">
+                <img src="{% static 'images/temoin3.jpg' %}" class="w-20 h-20 rounded-full border-4 border-white absolute -top-10 left-1/2 transform -translate-x-1/2">
+                <p class="text-gray-600 italic">"Le système de preuve PDF est un vrai plus."</p>
+                <h4 class="mt-4 font-bold text-sky-blue-custom">NKWUIMI rostand.</h4>
+            </div>
+        </div>
+    </div>
+</section>
+
+ <footer id="contact" class="bg-gray-800 text-white py-8">
+        <div class="container mx-auto px-4 text-center">
+            <p>&copy; 2023 Taskflow. Tous droits réservés.</p>
+            <div class="mt-4 space-x-4">
+                <a href="#" class="hover:text-gold transition">Politique de Confidentialité</a>
+                <a href="#" class="hover:text-gold transition">Conditions d'Utilisation</a>
+                <a href="#" class="hover:text-gold transition">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+<script>
+    const wrapper = document.getElementById('project-carousel');
+    let index = 0;
+    const totalSlides = 7;
+
+    function autoSlide() {
+        index = (index + 1) % totalSlides;
+        wrapper.style.transform = `translateX(-${index * 100}%)`;
+    }
+    setInterval(autoSlide, 3500); // Défilement toutes les 3.5s
+</script>
+
+</body>
+</html>

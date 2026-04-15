@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen p-8">
+    <div class="max-w-2xl mx-auto bg-white p-8 rounded-2xl shadow-lg border-t-8 border-indigo-500">
+        <h2 class="text-2xl font-bold text-gray-800 mb-2">Ajouter une tâche</h2>
+        <p class="text-gray-500 mb-8">Projet : <span class="font-bold text-indigo-600">{{ project.name }}</span></p>
+
+        <form method="POST" class="space-y-6">
+            {% csrf_token %}
+            {% for field in form %}
+            <div>
+                <label class="block text-sm font-semibold text-gray-600 mb-1">{{ field.label }}</label>
+                {{ field }} </div>
+            {% endfor %}
+            <button type="submit" class="w-full bg-indigo-600 text-white py-4 rounded-xl font-bold text-lg hover:shadow-lg transition-all">
+                Assigner la tâche
+            </button>
+        </form>
+    </div>
+</body>
+</html>

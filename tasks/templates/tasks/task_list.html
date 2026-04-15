@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="max-w-6xl mx-auto mt-10 p-6 bg-white shadow-lg rounded-xl">
+    <h2 class="text-2xl font-bold mb-6 text-gray-800">Mes Missions</h2>
+
+    <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+            <thead>
+                <tr class="bg-gray-50 text-gray-600 uppercase text-sm">
+                    <th class="p-4 border-b">Tâche</th>
+                    <th class="p-4 border-b">Projet</th>
+                    <th class="p-4 border-b">Statut</th>
+                    <th class="p-4 border-b">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for task in tasks %}
+                <tr class="hover:bg-gray-50 transition">
+                    <td class="p-4 border-b font-medium">{{ task.title }}</td>
+                    <td class="p-4 border-b text-gray-600">{{ task.project.nom }}</td>
+                    <td class="p-4 border-b">
+                        {% if task.status == 'DONE' %}
+                            <span class="bg-green-100 text-green-700 px-3 py-1 rounded-full text-xs font-bold">Terminé</span>
+                        {% else %}
+                            <span class="bg-yellow-100 text-yellow-700 px-3 py-1 rounded-full text-xs font-bold">En cours</span>
+                        {% endif %}
+                    </td>
+                    <td class="p-4 border-b">
+                        {% if task.status != 'DONE' and user == task.assigned_to %}
+                            <a href="{% url 'tasks:submit_proof' task.id %}" class="text-blue-600 hover:text-blue-800 font-semibold text-sm">
+                                Envoyer preuve →
+                            </a>
+                        {% elif task.status == 'DONE' %}
+                            <span class="text-gray-400 text-sm italic">Preuve soumise</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="4" class="p-4 text-center text-gray-500">Aucune tâche assignée.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

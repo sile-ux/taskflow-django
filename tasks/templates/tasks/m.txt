@@ -1,0 +1,62 @@
+class TaskForm(forms.ModelForm):
+
+    assigned_to = forms.ModelChoiceField(queryset=User.objects.filter(role='MEMBRE'))
+class Meta:
+        model = Task
+        fields = ['title', 'description', 'assigned_to', 'deadline']
+        widgets = {
+            'title': forms.TextInput(attrs={'class': 'w-full p-3 border rounded-lg outline-none'}),
+            'description': forms.Textarea(attrs={'class': 'w-full p-3 border rounded-lg h-24 outline-none'}),
+            'deadline': forms.DateInput(attrs={'class': 'w-full p-3 border rounded-lg outline-none', 'type': 'date'}),
+        }
+
+
+
+
+
+   <!DOCTYPE html>
+<html lang="fr">
+<head>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="bg-gray-50">
+    <nav class="bg-green-700 p-4 text-white flex justify-between shadow-md">
+        <h1 class="font-bold text-lg italic uppercase">Espace Membre</h1>
+        <div>
+            <span class="mr-4"><i class="fas fa-user-circle"></i> {{ user.first_name }}</span>
+            <form action="{% url 'logout' %}" method="post" class="inline">
+                {% csrf_token %}
+                <button type="submit" class="bg-white text-green-700 px-3 py-1 rounded font-bold text-sm">Déconnexion</button>
+            </form>
+        </div>
+    </nav>
+
+    <main class="max-w-5xl mx-auto mt-10 p-6">
+        <h2 class="text-2xl font-bold text-gray-800 mb-6">Mes Missions Assignées</h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {% for task in tasks %}
+            <div class="bg-white p-6 rounded-xl shadow border-t-4 border-green-500">
+                <div class="flex justify-between items-start mb-4">
+                    <h3 class="text-xl font-bold text-gray-800">{{ task.title }}</h3>
+                    <span class="bg-green-100 text-green-700 text-xs font-bold px-2 py-1 rounded">
+                        {{ task.get_status_display }}
+                    </span>
+                </div>
+                <p class="text-sm text-gray-500 mb-2 font-semibold">Projet : {{ task.project.name }}</p>
+                <p class="text-gray-600 mb-4 italic">"{{ task.description }}"</p>
+                <div class="text-xs text-red-500 font-bold">
+                    <i class="fas fa-calendar-alt"></i> Date limite : {{ task.deadline|default:"Non définie" }}
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-span-full text-center py-20 bg-white rounded-xl border-2 border-dashed border-gray-200">
+                <i class="fas fa-tasks text-gray-200 text-5xl mb-4"></i>
+                <p class="text-gray-400">Aucune tâche ne vous a été assignée pour le moment.</p>
+            </div>
+            {% endfor %}
+        </div>
+    </main>
+</body>
+</html>
